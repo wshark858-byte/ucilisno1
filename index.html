@@ -751,8 +751,12 @@
       </div>
       <div class="modal-body">
         <div class="form-group">
+          <label for="adminEmail">Админ е-пошта</label>
+          <input type="email" id="adminEmail" class="form-control" placeholder="Е-пошта" autocomplete="username">
+        </div>
+        <div class="form-group">
           <label for="adminPassword">Лозинка</label>
-          <input type="password" id="adminPassword" class="form-control" placeholder="Внесете лозинка..." onkeydown="if(event.key==='Enter') tryLogin()">
+          <input type="password" id="adminPassword" class="form-control" placeholder="Внесете лозинка..." autocomplete="current-password" onkeydown="if(event.key==='Enter') tryLogin()">
         </div>
         <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">Лозинката е поставена од администраторот.</p>
       </div>
@@ -766,7 +770,13 @@
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const SUPABASE_URL = "https://kxikngmayfaellgxcdrd.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_tYfnSvYR6bL9GfNUyzSDEw_seGY7zSC";
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let lastCloudUpdate = null;
+
     // ========== DATA ==========
     const SUBJECTS = [
       "ОДЕЛЕНСКИ",
@@ -786,7 +796,6 @@
       "ИНФОРМАТИКА"
     ];
 
-    const ADMIN_PASSWORD = "bojan73123";
 
     const WEEKDAYS = [
       { key: "mon", label: "Понеделник" },
@@ -807,23 +816,47 @@
     };
 
     // ========== INIT ==========
-    function loadData() {
-      const saved = localStorage.getItem("schoolSiteData");
-      if (saved) {
-        try {
-          data = JSON.parse(saved);
-        } catch (e) {
-          console.error("Failed to parse saved data");
-        }
+    async function loadData() {
+      const { data: row, error } = await supabase.from("school_data")
+        .select("content, updated_at").eq("id", 1).maybeSingle();
+      if (error) {
+        console.error(error);
+        showToast("Не може да се вчитаат податоците. Провери ја базата.");
+        return;
       }
-      // Ensure all subjects have homework arrays
-      SUBJECTS.forEach(s => {
-        if (!data.homework[s]) data.homework[s] = [];
-      });
+      if (row && row.content) data = row.content;
+      lastCloudUpdate = row?.updated_at || null;
+      if (!data.schedule) data.schedule = {};
+      if (!data.homework) data.homework = {};
+      SUBJECTS.forEach(s => { if (!data.homework[s]) data.homework[s] = []; });
+      renderSchedule();
+      renderSubjectsGrid();
     }
 
-    function saveData() {
-      localStorage.setItem("schoolSiteData", JSON.stringify(data));
+    async function saveData() {
+      const { error } = await supabase.from("school_data").upsert({
+        id: 1, content: data, updated_at: new Date().toISOString()
+      });
+      if (error) {
+        console.error(error);
+        showToast("Грешка при зачувување. Провери дали си најавен како админ.");
+        throw error;
+      }
+      lastCloudUpdate = new Date().toISOString();
+    }
+
+    async function refreshCloudData() {
+      const { data: row, error } = await supabase.from("school_data")
+        .select("content, updated_at").eq("id", 1).maybeSingle();
+      if (error || !row || row.updated_at === lastCloudUpdate) return;
+      data = row.content || { schedule: {}, homework: {} };
+      lastCloudUpdate = row.updated_at;
+      SUBJECTS.forEach(s => { if (!data.homework[s]) data.homework[s] = []; });
+      renderSchedule();
+      renderSubjectsGrid();
+      if (document.getElementById("admin").classList.contains("active") && isAdmin) renderAdmin();
+      const modalTitle = document.getElementById("modalSubjectTitle").textContent;
+      if (document.getElementById("hwModal").classList.contains("open") && SUBJECTS.includes(modalTitle)) openHomeworkModal(modalTitle);
     }
 
     function todayKey() {
@@ -972,28 +1005,36 @@
     function toggleAdmin() {
       if (isAdmin) {
         // logout
+        supabase.auth.signOut();
         isAdmin = false;
         updateAdminUI();
         showToast("Одјавени сте од админ режим");
         showSection("schedule");
       } else {
         document.getElementById("loginModal").classList.add("open");
+        document.getElementById("adminEmail").value = "";
         document.getElementById("adminPassword").value = "";
-        setTimeout(() => document.getElementById("adminPassword").focus(), 100);
+        setTimeout(() => document.getElementById("adminEmail").focus(), 100);
       }
     }
 
-    function tryLogin() {
-      const pw = document.getElementById("adminPassword").value;
-      if (pw === ADMIN_PASSWORD) {
-        isAdmin = true;
-        closeLoginModal();
-        updateAdminUI();
-        showToast("Успешна најава! Сега можете да уредувате.");
-        showSection("admin");
-      } else {
-        showToast("Погрешна лозинка");
+    async function tryLogin() {
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      if (!email || !password) {
+        showToast("Внеси е-пошта и лозинка.");
+        return;
       }
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        showToast("Неуспешна најава. Провери ги податоците.");
+        return;
+      }
+      isAdmin = true;
+      closeLoginModal();
+      updateAdminUI();
+      showToast("Успешна најава!");
+      showSection("admin");
     }
 
     function closeLoginModal() {
@@ -1057,13 +1098,15 @@
       renderAdmin();
     }
 
-    function saveSchedule() {
-      saveData();
-      showToast("Распоредот е зачуван!");
-      renderSchedule();
+    async function saveSchedule() {
+      try {
+        await saveData();
+        showToast("Распоредот е зачуван за сите!");
+        renderSchedule();
+      } catch (e) {}
     }
 
-    function addHomework() {
+    async function addHomework() {
       const subject = document.getElementById("hwSubject").value;
       const text = document.getElementById("hwText").value.trim();
       if (!text) {
@@ -1077,24 +1120,38 @@
       };
       if (!data.homework[subject]) data.homework[subject] = [];
       data.homework[subject].unshift(item); // newest first
-      saveData();
+      try {
+        await saveData();
+      } catch (e) { return; }
       document.getElementById("hwText").value = "";
       showToast(`Домашна работа објавена за ${subject}`);
       renderSubjectsGrid();
     }
 
-    function deleteHomework(subject, id) {
+    async function deleteHomework(subject, id) {
       data.homework[subject] = data.homework[subject].filter(h => h.id !== id);
-      saveData();
-      openHomeworkModal(subject); // refresh
-      showToast("Домашната работа е избришана");
+      try {
+        await saveData();
+        openHomeworkModal(subject);
+        showToast("Домашната работа е избришана");
+      } catch (e) {}
     }
 
     // ========== START ==========
-    loadData();
-    fillWeekdaySelects();
-    renderSchedule();
-    updateAdminUI();
+    async function initializeApp() {
+      fillWeekdaySelects();
+      const { data: sessionData } = await supabase.auth.getSession();
+      isAdmin = !!sessionData.session;
+      updateAdminUI();
+      await loadData();
+      supabase.auth.onAuthStateChange((_event, session) => {
+        isAdmin = !!session;
+        updateAdminUI();
+        if (!isAdmin && document.getElementById("admin").classList.contains("active")) showSection("schedule");
+      });
+      setInterval(refreshCloudData, 8000);
+    }
+    initializeApp();
 
     // Close modal on overlay click
     document.getElementById("hwModal").addEventListener("click", function(e) {
