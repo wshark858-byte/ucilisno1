@@ -774,7 +774,7 @@
   <script>
     const SUPABASE_URL = "https://kxikngmayfaellgxcdrd.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_tYfnSvYR6bL9GfNUyzSDEw_seGY7zSC";
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    window.schoolSupabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let lastCloudUpdate = null;
 
     // ========== DATA ==========
@@ -817,7 +817,7 @@
 
     // ========== INIT ==========
     async function loadData() {
-      const { data: row, error } = await supabase.from("school_data")
+      const { data: row, error } = await window.schoolSupabaseClient.from("school_data")
         .select("content, updated_at").eq("id", 1).maybeSingle();
       if (error) {
         console.error(error);
@@ -834,7 +834,7 @@
     }
 
     async function saveData() {
-      const { error } = await supabase.from("school_data").upsert({
+      const { error } = await window.schoolSupabaseClient.from("school_data").upsert({
         id: 1, content: data, updated_at: new Date().toISOString()
       });
       if (error) {
@@ -846,7 +846,7 @@
     }
 
     async function refreshCloudData() {
-      const { data: row, error } = await supabase.from("school_data")
+      const { data: row, error } = await window.schoolSupabaseClient.from("school_data")
         .select("content, updated_at").eq("id", 1).maybeSingle();
       if (error || !row || row.updated_at === lastCloudUpdate) return;
       data = row.content || { schedule: {}, homework: {} };
@@ -1005,7 +1005,7 @@
     function toggleAdmin() {
       if (isAdmin) {
         // logout
-        supabase.auth.signOut();
+        window.schoolSupabaseClient.auth.signOut();
         isAdmin = false;
         updateAdminUI();
         showToast("Одјавени сте од админ режим");
@@ -1025,7 +1025,7 @@
         showToast("Внеси е-пошта и лозинка.");
         return;
       }
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { error } = await window.schoolSupabaseClient.auth.signInWithPassword({ email, password });
       if (error) {
         showToast("Неуспешна најава. Провери ги податоците.");
         return;
@@ -1140,11 +1140,11 @@
     // ========== START ==========
     async function initializeApp() {
       fillWeekdaySelects();
-      const { data: sessionData } = await supabase.auth.getSession();
+      const { data: sessionData } = await window.schoolSupabaseClient.auth.getSession();
       isAdmin = !!sessionData.session;
       updateAdminUI();
       await loadData();
-      supabase.auth.onAuthStateChange((_event, session) => {
+      window.schoolSupabaseClient.auth.onAuthStateChange((_event, session) => {
         isAdmin = !!session;
         updateAdminUI();
         if (!isAdmin && document.getElementById("admin").classList.contains("active")) showSection("schedule");
