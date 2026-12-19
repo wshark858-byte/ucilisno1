@@ -645,11 +645,15 @@
     <!-- Schedule Section -->
     <section id="schedule" class="section active">
       <div class="section-header">
-        <h2>Денешен распоред</h2>
+        <h2>Неделен распоред</h2>
         <span class="date-badge" id="todayDate"></span>
       </div>
       <div class="card">
         <div class="card-body">
+          <div class="form-group">
+            <label for="viewScheduleDay">Избери ден</label>
+            <select id="viewScheduleDay" class="form-control" onchange="changeViewScheduleDay(this.value)"></select>
+          </div>
           <div id="scheduleContent" class="schedule-list">
             <!-- filled by JS -->
           </div>
@@ -679,9 +683,13 @@
         <!-- Edit Schedule -->
         <div class="card">
           <div class="card-header">
-            <span>📅 Уреди распоред за денес</span>
+            <span>📅 Уреди неделен распоред</span>
           </div>
           <div class="card-body">
+            <div class="form-group">
+              <label for="editScheduleDay">Ден за уредување</label>
+              <select id="editScheduleDay" class="form-control" onchange="changeEditScheduleDay(this.value)"></select>
+            </div>
             <div id="scheduleEditList" class="schedule-edit-list"></div>
             <div class="form-row">
               <div class="form-group" style="flex:2;">
@@ -780,6 +788,18 @@
 
     const ADMIN_PASSWORD = "bojan73123";
 
+    const WEEKDAYS = [
+      { key: "mon", label: "Понеделник" },
+      { key: "tue", label: "Вторник" },
+      { key: "wed", label: "Среда" },
+      { key: "thu", label: "Четврток" },
+      { key: "fri", label: "Петок" }
+    ];
+    const weekdayForDate = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+    const initialWeekday = weekdayForDate[new Date().getDay()];
+    let selectedScheduleDay = WEEKDAYS.some(d => d.key === initialWeekday) ? initialWeekday : "mon";
+    let editScheduleDay = selectedScheduleDay;
+
     let isAdmin = false;
     let data = {
       schedule: {},      // { "2026-12-18": ["МАТЕМАТИКА", "ФИЗИКА", ...] }
@@ -851,11 +871,32 @@
 
     // ========== SCHEDULE ==========
     function getTodaySchedule() {
-      return data.schedule[todayKey()] || [];
+      return data.schedule[selectedScheduleDay] || [];
+    }
+
+    function changeViewScheduleDay(day) {
+      if (!WEEKDAYS.some(d => d.key === day)) return;
+      selectedScheduleDay = day;
+      renderSchedule();
+    }
+
+    function changeEditScheduleDay(day) {
+      if (!WEEKDAYS.some(d => d.key === day)) return;
+      editScheduleDay = day;
+      renderAdmin();
+    }
+
+    function fillWeekdaySelects() {
+      const options = WEEKDAYS.map(d => `<option value="${d.key}">${d.label}</option>`).join("");
+      document.getElementById("viewScheduleDay").innerHTML = options;
+      document.getElementById("editScheduleDay").innerHTML = options;
+      document.getElementById("viewScheduleDay").value = selectedScheduleDay;
+      document.getElementById("editScheduleDay").value = editScheduleDay;
     }
 
     function renderSchedule() {
-      document.getElementById("todayDate").textContent = formatDateMK(todayKey());
+      document.getElementById("todayDate").textContent = WEEKDAYS.find(d => d.key === selectedScheduleDay).label;
+      document.getElementById("viewScheduleDay").value = selectedScheduleDay;
       const list = getTodaySchedule();
       const container = document.getElementById("scheduleContent");
 
@@ -863,7 +904,7 @@
         container.innerHTML = `
           <div class="empty-state">
             <div style="font-size:3rem;margin-bottom:0.5rem;">📭</div>
-            <p>Нема поставен распоред за денес.</p>
+            <p>Нема поставен распоред за овој ден.</p>
             <p style="font-size:0.9rem;margin-top:0.5rem;">Админот може да го постави од панелот за уредување.</p>
           </div>`;
         return;
@@ -985,8 +1026,9 @@
       addSelect.innerHTML = opts;
       hwSelect.innerHTML = opts;
 
-      // Current schedule edit list
-      const list = getTodaySchedule();
+      // Fill weekday selectors and show the selected day's schedule
+      fillWeekdaySelects();
+      const list = data.schedule[editScheduleDay] || [];
       const editList = document.getElementById("scheduleEditList");
       if (list.length === 0) {
         editList.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">Распоредот е празен. Додајте предмети подолу.</p>`;
@@ -1003,15 +1045,15 @@
     function addToSchedule() {
       const select = document.getElementById("addSubjectSelect");
       const subj = select.value;
-      const key = todayKey();
+      const key = editScheduleDay;
       if (!data.schedule[key]) data.schedule[key] = [];
       data.schedule[key].push(subj);
       renderAdmin();
     }
 
     function removeFromSchedule(index) {
-      const key = todayKey();
-      data.schedule[key].splice(index, 1);
+      const key = editScheduleDay;
+      if (data.schedule[key]) data.schedule[key].splice(index, 1);
       renderAdmin();
     }
 
@@ -1050,6 +1092,7 @@
 
     // ========== START ==========
     loadData();
+    fillWeekdaySelects();
     renderSchedule();
     updateAdminUI();
 
