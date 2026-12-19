@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Училишна страница – Распоред и Домашна работа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --accent: #0ea5e9;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #0ea5e9 100%);
+      color: white;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-lg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .logo h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo p {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-admin {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .btn-admin:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .btn-admin.active {
+      background: #fbbf24;
+      color: #78350f;
+      border-color: #fbbf24;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #059669;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Navigation */
+    .nav {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .nav-btn {
+      padding: 0.9rem 1.25rem;
+      background: none;
+      border: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Main content */
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 3rem;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .date-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-body {
+      padding: 1.25rem;
+    }
+
+    /* Schedule */
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .schedule-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .schedule-num {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .schedule-name {
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 1rem;
+      opacity: 0.4;
+    }
+
+    /* Homework grid */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .subject-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--shadow);
+    }
+
+    .subject-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .subject-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .subject-card .count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .subject-card .latest {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Homework detail */
+    .homework-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .homework-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+
+    .homework-item .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .homework-item .text {
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    /* Admin forms */
+    .admin-panel {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      background: white;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    select.form-control {
+      cursor: pointer;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .schedule-edit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .schedule-edit-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg);
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .schedule-edit-item span {
+      flex: 1;
+      font-weight: 500;
+    }
+
+    .login-box {
+      max-width: 360px;
+      margin: 2rem auto;
+      text-align: center;
+    }
+
+    .login-box h3 {
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-admin {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .admin-note {
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+      transform: translateY(20px);
+      transition: transform 0.25s;
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #0f172a;
+      color: white;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-lg);
+      z-index: 300;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .logo h1 {
+        font-size: 1.1rem;
+      }
+      .nav-btn {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.875rem;
+      }
+      .section-header h2 {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">📚</div>
+        <div>
+          <h1>Училишна страница</h1>
+          <p>Распоред &amp; Домашна работа</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="adminBadge" class="badge badge-admin" style="display:none;">Админ режим</span>
+        <button class="btn btn-admin" id="adminToggleBtn" onclick="toggleAdmin()">
+          🔐 Админ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-section="schedule" onclick="showSection('schedule')">📅 Распоред</button>
+      <button class="nav-btn" data-section="homework" onclick="showSection('homework')">📝 Домашна работа</button>
+      <button class="nav-btn" data-section="admin" id="adminNavBtn" style="display:none;" onclick="showSection('admin')">⚙️ Уредување</button>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Schedule Section -->
+    <section id="schedule" class="section active">
+      <div class="section-header">
+        <h2>Денешен распоред</h2>
+        <span class="date-badge" id="todayDate"></span>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div id="scheduleContent" class="schedule-list">
+            <!-- filled by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Homework Section -->
+    <section id="homework" class="section">
+      <div class="section-header">
+        <h2>Домашна работа</h2>
+      </div>
+      <div id="subjectsGrid" class="subjects-grid">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin" class="section">
+      <div class="section-header">
+        <h2>Админ панел</h2>
+      </div>
+      <div class="admin-note">
+        ⚠️ Овде можете да го менувате распоредот и да додавате домашна работа. Промените се зачувуваат автоматски.
+      </div>
+      <div class="admin-panel">
+        <!-- Edit Schedule -->
+        <div class="card">
+          <div class="card-header">
+            <span>📅 Уреди распоред за денес</span>
+          </div>
+          <div class="card-body">
+            <div id="scheduleEditList" class="schedule-edit-list"></div>
+            <div class="form-row">
+              <div class="form-group" style="flex:2;">
+                <select id="addSubjectSelect" class="form-control">
+                  <!-- options filled by JS -->
+                </select>
+              </div>
+              <div class="form-group" style="flex:0;">
+                <button class="btn btn-primary" onclick="addToSchedule()" style="height:100%;">+ Додај</button>
+              </div>
+            </div>
+            <button class="btn btn-success" onclick="saveSchedule()">💾 Зачувај распоред</button>
+          </div>
+        </div>
+
+        <!-- Add Homework -->
+        <div class="card">
+          <div class="card-header">
+            <span>📝 Додај домашна работа</span>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="hwSubject">Предмет</label>
+              <select id="hwSubject" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="hwText">Опис на домашната работа</label>
+              <textarea id="hwText" class="form-control" placeholder="Напишете ја домашната работа..."></textarea>
+            </div>
+            <button class="btn btn-success" onclick="addHomework()">✅ Објави домашна работа</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Homework Detail Modal -->
+  <div class="modal-overlay" id="hwModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalSubjectTitle">Предмет</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalHomeworkList" class="homework-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal()">Затвори</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal" style="max-width:380px;">
+      <div class="modal-header">
+        <h3>🔐 Најава за админ</h3>
+        <button class="modal-close" onclick="closeLoginModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="adminPassword">Лозинка</label>
+          <input type="password" id="adminPassword" class="form-control" placeholder="Внесете лозинка..." onkeydown="if(event.key==='Enter') tryLogin()">
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">Лозинката е поставена од администраторот.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeLoginModal()">Откажи</button>
+        <button class="btn btn-primary" onclick="tryLogin()">Најави се</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ========== DATA ==========
+    const SUBJECTS = [
+      "ОДЕЛЕНСКИ",
+      "ФИЗИЧКО",
+      "БИОЛОГИЈА",
+      "ХЕМИЈА",
+      "ФИЗИКА",
+      "МАКЕДОНСКИ",
+      "МАТЕМАТИКА",
+      "АНГЛИСКИ",
+      "ИЗБОРЕН ПРЕДМЕТ",
+      "ИСТОРИЈА",
+      "ЛИКОВНО",
+      "ГРАЃАНСКО",
+      "ГЕОГРАФИЈА",
+      "ГЕРМАНСКИ",
+      "ИНФОРМАТИКА"
+    ];
+
+    const ADMIN_PASSWORD = "Sk0l@2026!Admin";
+
+    let isAdmin = false;
+    let data = {
+      schedule: {},      // { "2026-12-18": ["МАТЕМАТИКА", "ФИЗИКА", ...] }
+      homework: {}      // { "МАТЕМАТИКА": [ {id, text, date}, ... ] }
+    };
+
+    // ========== INIT ==========
+    function loadData() {
+      const saved = localStorage.getItem("schoolSiteData");
+      if (saved) {
+        try {
+          data = JSON.parse(saved);
+        } catch (e) {
+          console.error("Failed to parse saved data");
+        }
+      }
+      // Ensure all subjects have homework arrays
+      SUBJECTS.forEach(s => {
+        if (!data.homework[s]) data.homework[s] = [];
+      });
+    }
+
+    function saveData() {
+      localStorage.setItem("schoolSiteData", JSON.stringify(data));
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return d.toISOString().slice(0, 10); // YYYY-MM-DD
+    }
+
+    function formatDateMK(dateStr) {
+      if (!dateStr) return "";
+      const d = new Date(dateStr);
+      const days = ["Недела", "Понеделник", "Вторник", "Среда", "Четврток", "Петок", "Сабота"];
+      const months = ["јануари", "февруари", "март", "април", "мај", "јуни", "јули", "август", "септември", "октомври", "ноември", "декември"];
+      return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function formatDateTime(iso) {
+      const d = new Date(iso);
+      return d.toLocaleString("mk-MK", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    // ========== UI HELPERS ==========
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function showSection(id) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelector(`.nav-btn[data-section="${id}"]`)?.classList.add("active");
+
+      if (id === "schedule") renderSchedule();
+      if (id === "homework") renderSubjectsGrid();
+      if (id === "admin") renderAdmin();
+    }
+
+    // ========== SCHEDULE ==========
+    function getTodaySchedule() {
+      return data.schedule[todayKey()] || [];
+    }
+
+    function renderSchedule() {
+      document.getElementById("todayDate").textContent = formatDateMK(todayKey());
+      const list = getTodaySchedule();
+      const container = document.getElementById("scheduleContent");
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:3rem;margin-bottom:0.5rem;">📭</div>
+            <p>Нема поставен распоред за денес.</p>
+            <p style="font-size:0.9rem;margin-top:0.5rem;">Админот може да го постави од панелот за уредување.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((subj, i) => `
+        <div class="schedule-item">
+          <div class="schedule-num">${i + 1}</div>
+          <div class="schedule-name">${subj}</div>
+        </div>
+      `).join("");
+    }
+
+    // ========== HOMEWORK ==========
+    function renderSubjectsGrid() {
+      const grid = document.getElementById("subjectsGrid");
+      grid.innerHTML = SUBJECTS.map(subj => {
+        const items = data.homework[subj] || [];
+        const latest = items.length > 0 ? items[0].text : "Нема домашна работа";
+        return `
+          <div class="subject-card" onclick="openHomeworkModal('${subj}')">
+            <h3>${subj}</h3>
+            <div class="count">${items.length} ${items.length === 1 ? "задача" : "задачи"}</div>
+            <div class="latest">${latest}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function openHomeworkModal(subject) {
+      document.getElementById("modalSubjectTitle").textContent = subject;
+      const list = data.homework[subject] || [];
+      const container = document.getElementById("modalHomeworkList");
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p>Нема објавена домашна работа за овој предмет.</p>
+          </div>`;
+      } else {
+        container.innerHTML = list.map(item => `
+          <div class="homework-item">
+            <div class="meta">
+              <span>📅 ${formatDateTime(item.date)}</span>
+              ${isAdmin ? `<button class="btn btn-danger" onclick="deleteHomework('${subject}', '${item.id}')">Избриши</button>` : ""}
+            </div>
+            <div class="text">${escapeHtml(item.text)}</div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("hwModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("hwModal").classList.remove("open");
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ========== ADMIN ==========
+    function toggleAdmin() {
+      if (isAdmin) {
+        // logout
+        isAdmin = false;
+        updateAdminUI();
+        showToast("Одјавени сте од админ режим");
+        showSection("schedule");
+      } else {
+        document.getElementById("loginModal").classList.add("open");
+        document.getElementById("adminPassword").value = "";
+        setTimeout(() => document.getElementById("adminPassword").focus(), 100);
+      }
+    }
+
+    function tryLogin() {
+      const pw = document.getElementById("adminPassword").value;
+      if (pw === ADMIN_PASSWORD) {
+        isAdmin = true;
+        closeLoginModal();
+        updateAdminUI();
+        showToast("Успешна најава! Сега можете да уредувате.");
+        showSection("admin");
+      } else {
+        showToast("Погрешна лозинка");
+      }
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.remove("open");
+    }
+
+    function updateAdminUI() {
+      const badge = document.getElementById("adminBadge");
+      const btn = document.getElementById("adminToggleBtn");
+      const navBtn = document.getElementById("adminNavBtn");
+
+      if (isAdmin) {
+        badge.style.display = "inline-block";
+        btn.classList.add("active");
+        btn.textContent = "🔓 Одјави се";
+        navBtn.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+        btn.classList.remove("active");
+        btn.textContent = "🔐 Админ";
+        navBtn.style.display = "none";
+      }
+    }
+
+    function renderAdmin() {
+      // Populate subject selects
+      const addSelect = document.getElementById("addSubjectSelect");
+      const hwSelect = document.getElementById("hwSubject");
+      const opts = SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join("");
+      addSelect.innerHTML = opts;
+      hwSelect.innerHTML = opts;
+
+      // Current schedule edit list
+      const list = getTodaySchedule();
+      const editList = document.getElementById("scheduleEditList");
+      if (list.length === 0) {
+        editList.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">Распоредот е празен. Додајте предмети подолу.</p>`;
+      } else {
+        editList.innerHTML = list.map((subj, i) => `
+          <div class="schedule-edit-item">
+            <span>${i + 1}. ${subj}</span>
+            <button class="btn btn-danger" onclick="removeFromSchedule(${i})">✕</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    function addToSchedule() {
+      const select = document.getElementById("addSubjectSelect");
+      const subj = select.value;
+      const key = todayKey();
+      if (!data.schedule[key]) data.schedule[key] = [];
+      data.schedule[key].push(subj);
+      renderAdmin();
+    }
+
+    function removeFromSchedule(index) {
+      const key = todayKey();
+      data.schedule[key].splice(index, 1);
+      renderAdmin();
+    }
+
+    function saveSchedule() {
+      saveData();
+      showToast("Распоредот е зачуван!");
+      renderSchedule();
+    }
+
+    function addHomework() {
+      const subject = document.getElementById("hwSubject").value;
+      const text = document.getElementById("hwText").value.trim();
+      if (!text) {
+        showToast("Внесете опис на домашната работа");
+        return;
+      }
+      const item = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+        text: text,
+        date: new Date().toISOString()
+      };
+      if (!data.homework[subject]) data.homework[subject] = [];
+      data.homework[subject].unshift(item); // newest first
+      saveData();
+      document.getElementById("hwText").value = "";
+      showToast(`Домашна работа објавена за ${subject}`);
+      renderSubjectsGrid();
+    }
+
+    function deleteHomework(subject, id) {
+      data.homework[subject] = data.homework[subject].filter(h => h.id !== id);
+      saveData();
+      openHomeworkModal(subject); // refresh
+      showToast("Домашната работа е избришана");
+    }
+
+    // ========== START ==========
+    loadData();
+    renderSchedule();
+    updateAdminUI();
+
+    // Close modal on overlay click
+    document.getElementById("hwModal").addEventListener("click", function(e) {
+      if (e.target === this) closeModal();
+    });
+    document.getElementById("loginModal").addEventListener("click", function(e) {
+      if (e.target === this) closeLoginModal();
+    });
+  </script>
+</body>
+</html>
