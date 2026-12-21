@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>Преземи Учење</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(145deg,#eff6ff,#f8fafc 55%,#e0f2fe);color:#0f172a;display:grid;place-items:center;padding:24px}
+    .card{width:min(100%,470px);background:#fff;border:1px solid #dbeafe;border-radius:28px;padding:34px 28px;box-shadow:0 24px 70px #1e40af18;text-align:center}
+    .icon{width:104px;height:104px;border-radius:26px;box-shadow:0 12px 30px #2563eb35}
+    h1{font-size:34px;margin:18px 0 8px;letter-spacing:-1px}.sub{color:#64748b;line-height:1.6;margin:0 auto 24px;max-width:340px}
+    .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 20px;border-radius:15px;background:#2563eb;color:white;text-decoration:none;font-weight:800;font-size:17px;box-shadow:0 8px 18px #2563eb35;transition:.2s}
+    .btn:hover{background:#1d4ed8;transform:translateY(-1px)}
+    .note{margin:15px 0 0;color:#64748b;font-size:13px;line-height:1.5}
+    .steps{margin-top:28px;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:17px;padding:18px}
+    .steps h2{font-size:15px;margin:0 0 12px}.step{display:flex;gap:11px;margin:10px 0;color:#475569;font-size:14px;line-height:1.45}
+    .num{flex:none;width:24px;height:24px;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;display:grid;place-items:center;font-size:12px}
+    footer{font-size:12px;color:#94a3b8;margin-top:22px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="./icons/icon.svg" alt="Учење икона">
+    <h1>Учење</h1>
+    <p class="sub">Твоето училиште во џебот. Отвори ја апликацијата и додај ја на почетниот екран на телефонот.</p>
+    <a class="btn" href="./" aria-label="Отвори ја апликацијата Учење">
+      <span aria-hidden="true">⬇</span> Отвори и инсталирај
+    </a>
+    <p class="note">Не е потребно преземање од Play Store. Инсталирањето се потврдува на самиот телефон.</p>
+    <section class="steps">
+      <h2>Како да ја инсталираш?</h2>
+      <div class="step"><span class="num">1</span><span>Притисни „Отвори и инсталирај“.</span></div>
+      <div class="step"><span class="num">2</span><span><b>Android:</b> во Chrome отвори го менито ⋮ и избери „Install app“ или „Add to Home screen“.</span></div>
+      <div class="step"><span class="num">3</span><span><b>iPhone:</b> во Safari притисни Share, па „Add to Home Screen“.</span></div>
+    </section>
+    <footer>© Учење</footer>
+  </main>
+</body>
+</html>
