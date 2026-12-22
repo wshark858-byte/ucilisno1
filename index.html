@@ -392,6 +392,50 @@
       line-height: 1.55;
     }
 
+    /* All homework by day */
+    .all-homework-days {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .homework-day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .homework-day-title {
+      padding: 0.9rem 1.15rem;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .homework-day-entry {
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .homework-day-entry:last-child {
+      border-bottom: 0;
+    }
+
+    .homework-day-subject {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .homework-day-text {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
     /* Admin forms */
     .admin-panel {
       display: grid;
@@ -644,6 +688,7 @@
     <div class="nav-inner">
       <button class="nav-btn active" data-section="schedule" onclick="showSection('schedule')">📅 Распоред</button>
       <button class="nav-btn" data-section="homework" onclick="showSection('homework')">📝 Домашна работа</button>
+      <button class="nav-btn" data-section="allhomework" onclick="showSection('allhomework')">📚 Домашни</button>
       <button class="nav-btn" data-section="admin" id="adminNavBtn" style="display:none;" onclick="showSection('admin')">⚙️ Уредување</button>
     </div>
   </nav>
@@ -676,6 +721,16 @@
       </div>
       <div id="subjectsGrid" class="subjects-grid">
         <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- All Homework Section -->
+    <section id="allhomework" class="section">
+      <div class="section-header">
+        <h2>Сите домашни задачи</h2>
+      </div>
+      <div id="allHomeworkDays" class="all-homework-days">
+        <!-- grouped by date by JavaScript -->
       </div>
     </section>
 
@@ -840,6 +895,7 @@
       SUBJECTS.forEach(s => { if (!data.homework[s]) data.homework[s] = []; });
       renderSchedule();
       renderSubjectsGrid();
+      renderAllHomework();
     }
 
     async function saveData() {
@@ -863,6 +919,7 @@
       SUBJECTS.forEach(s => { if (!data.homework[s]) data.homework[s] = []; });
       renderSchedule();
       renderSubjectsGrid();
+      renderAllHomework();
       if (document.getElementById("admin").classList.contains("active") && isAdmin) renderAdmin();
       const modalTitle = document.getElementById("modalSubjectTitle").textContent;
       if (document.getElementById("hwModal").classList.contains("open") && SUBJECTS.includes(modalTitle)) openHomeworkModal(modalTitle);
@@ -908,6 +965,7 @@
 
       if (id === "schedule") renderSchedule();
       if (id === "homework") renderSubjectsGrid();
+      if (id === "allhomework") renderAllHomework();
       if (id === "admin") renderAdmin();
     }
 
@@ -971,6 +1029,54 @@
             <h3>${subj}</h3>
             <div class="count">${items.length} ${items.length === 1 ? "задача" : "задачи"}</div>
             <div class="latest">${latest}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderAllHomework() {
+      const container = document.getElementById("allHomeworkDays");
+      const grouped = {};
+
+      SUBJECTS.forEach(subject => {
+        (data.homework[subject] || []).forEach(item => {
+          const date = new Date(item.date);
+          const dayKey = Number.isNaN(date.getTime())
+            ? "unknown"
+            : date.getFullYear() + "-" +
+              String(date.getMonth() + 1).padStart(2, "0") + "-" +
+              String(date.getDate()).padStart(2, "0");
+          if (!grouped[dayKey]) grouped[dayKey] = [];
+          grouped[dayKey].push({ subject, item });
+        });
+      });
+
+      const dayKeys = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+      if (dayKeys.length === 0) {
+        container.innerHTML = `
+          <div class="card">
+            <div class="empty-state">
+              <div style="font-size:3rem;margin-bottom:0.5rem;">📚</div>
+              <p>Сè уште нема објавено домашни задачи.</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = dayKeys.map(dayKey => {
+        const entries = grouped[dayKey].sort((a, b) =>
+          new Date(b.item.date).getTime() - new Date(a.item.date).getTime()
+        );
+        const title = dayKey === "unknown" ? "Без датум" : formatDateMK(dayKey + "T12:00:00");
+        return `
+          <div class="homework-day-card">
+            <div class="homework-day-title">📅 ${title}</div>
+            ${entries.map(({ subject, item }) => `
+              <div class="homework-day-entry">
+                <div class="homework-day-subject">${escapeHtml(subject)}</div>
+                <div class="homework-day-text">${escapeHtml(item.text || "")}</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.45rem;">Додадено: ${formatDateTime(item.date)}</div>
+              </div>
+            `).join("")}
           </div>`;
       }).join("");
     }
@@ -1135,6 +1241,7 @@
       document.getElementById("hwText").value = "";
       showToast(`Домашна работа објавена за ${subject}`);
       renderSubjectsGrid();
+      renderAllHomework();
     }
 
     async function deleteHomework(subject, id) {
